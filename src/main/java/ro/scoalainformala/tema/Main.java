@@ -1,13 +1,14 @@
 package ro.scoalainformala.tema;
 
 
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
+        LogisticsService service = new LogisticsService();
 
-        System.out.printf("Hello and welcome!");
+        List<PackageDelivery> deliveries = service.loadFromClasspath("deliveries.txt");
 
-        for (int i = 1; i <= 5; i++) {
-            System.out.println("i = " + i);
-        }
+        service.deliverAll(deliveries, new ThreadSleeper(), System.out);
     }
 }
